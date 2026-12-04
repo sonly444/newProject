@@ -1,9 +1,42 @@
 # newProject
 
-소스 REST API(센서 readings)의 추가 · 수정 · 삭제를 **REST → Kafka → S3(raw JSONL)** 로 옮기는 수집 파이프라인.
+## 개요
+
+이 저장소는 newProject의 소스와 문서를 관리합니다.
+소스 REST API(센서 readings)의 추가 · 수정 · 삭제를 **REST → Kafka → S3(raw JSONL)** 로 옮기는 수집 파이프라인입니다.
 
 * 설계: [_doc_arch/rest-kafka-s3.md](_doc_arch/rest-kafka-s3.md)
 * 이슈: [#1](https://github.com/sonly444/newProject/issues/1) · 보고: [_doc_work/report/rest-kafka-s3_issue1_report.md](_doc_work/report/rest-kafka-s3_issue1_report.md)
+
+## 구성
+
+```
+newProject/
+├── README.md          # 프로젝트 안내
+├── requirements.txt
+├── np/                # 파이프라인 코드
+│   ├── config.py      #   환경 설정 (/etc/bd/env.sh 값 + 전용 이름)
+│   ├── rest.py        #   REST 호출 · 재시도
+│   ├── hwm.py         #   HWM 저장 · 겹침 계산
+│   ├── producer.py    #   REST changes → Kafka
+│   ├── consumer.py    #   Kafka → S3 raw
+│   └── verify.py      #   S3 ↔ REST 전량 대조
+├── tests/             # 단위 시험
+├── _doc_arch/         # 설계 문서
+└── _doc_work/         # plan · tasks · report
+```
+
+## 시작하기
+
+```bash
+git clone git@github.com:sonly444/newProject.git
+cd newProject
+```
+
+## 작업 규칙
+
+- 기본 브랜치: `main`
+- 커밋 메시지는 변경 내용을 한 줄로 요약해서 적습니다.
 
 ## 실행 (s02 서버)
 
